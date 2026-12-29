@@ -4,12 +4,17 @@
   "version": "1.0.0",
   "description": "Static Bonus Round consumer website and preserved partnership archive.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "check:launch": "node scripts/check.mjs --launch",
     "serve": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
