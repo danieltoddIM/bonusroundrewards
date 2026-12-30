@@ -125,6 +125,8 @@ for (const page of pages) {
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css"><script src="/assets/js/site.js" defer></script>
 <script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head><body>
 ${replaceTokens(headerSource,page)}
 <main id="main" tabindex="-1">${body}</main>
@@ -150,7 +152,7 @@ for (const route of ['partners','partners/economics-model','partners/install-mod
   const html=await readFile(path.join(out,route,'index.html'),'utf8');
   for (const match of html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) scriptHashes.add("'sha256-"+createHash('sha256').update(match[1]).digest('base64')+"'");
 }
-const csp = `default-src 'self'; script-src 'self' ${[...scriptHashes].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:; upgrade-insecure-requests`;
+const csp = `default-src 'self'; script-src 'self' ${[...scriptHashes].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://va.vercel-scripts.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:; upgrade-insecure-requests`;
 const vercel = {
   '$schema':'https://openapi.vercel.sh/vercel.json',framework:null,buildCommand:'node scripts/build.mjs',installCommand:'',outputDirectory:'site',cleanUrls:true,trailingSlash:false,
   redirects:[
